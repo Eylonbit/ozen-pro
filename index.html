@@ -559,6 +559,49 @@ button.row[disabled] { opacity: .45; pointer-events: none; }
 .slots { display: grid; gap: 6px; }
 .slot { min-width: 0; }
 .cents { unicode-bidi: isolate; direction: ltr; display: inline-block; }
+
+/* Learn */
+
+/* ===== Learn area components ===== */
+.fn-T { --fn: var(--accent); } .fn-S { --fn: var(--orange); } .fn-D { --fn: var(--red); }
+.fn-map { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.fn-col { border-radius: 12px; background: color-mix(in srgb, var(--fn) 12%, transparent); padding: 10px 8px 8px; text-align: center; }
+.fn-col h4 { margin: 0 0 8px; font: 600 .76rem/1.2 var(--font); color: var(--fn); }
+.fn-chip { display: block; text-align: center; margin: 0 auto 6px; min-height: 40px; width: 100%; border-radius: 9px; background: var(--bg-elev); font: 700 1.06rem/40px var(--font-rounded); direction: ltr; }
+.fn-chip.main { background: var(--fn); color: #fff; }
+.fn-flow { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 12px; font: 600 .82rem/1 var(--font); color: var(--label-2); }
+.fn-flow b { color: var(--fn); }
+.fn-flow .ar { color: var(--label-3); }
+.prose p { margin: 0 0 10px; } .prose p:last-child { margin: 0; }
+.prose b { font-weight: 600; }
+.lens { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 4px; }
+.lens div { text-align: center; padding: 10px 4px; border-radius: 10px; background: var(--fill-4); }
+.lens b { display: block; font: 700 1.47rem/1.1 var(--font-rounded); }
+.lens span { display: block; font: var(--t-caption); color: var(--label-2); margin-top: 4px; }
+.deg-hero { display: flex; align-items: center; gap: 16px; }
+.deg-big { width: 76px; height: 76px; flex: none; border-radius: 20px; background: var(--fn); color: #fff; display: grid; place-items: center; font: 700 2.6rem/1 var(--font-rounded); }
+.next-row .bar { display: flex; height: 6px; border-radius: 3px; background: var(--fill-3); margin-top: 7px; overflow: hidden; }
+.next-row .bar i { display: block; height: 100%; border-radius: 3px; background: var(--fn); }
+.next-row .tag { font: 600 .76rem/1 var(--font); color: var(--fn); }
+.cur-chord { display: flex; align-items: center; gap: 12px; }
+.cur-chord .fn-chip { flex: none; width: 64px; margin: 0; height: 56px; line-height: 56px; font-size: 1.4rem; }
+.mini-q .answers { margin: 12px 0 0; grid-template-columns: repeat(3, 1fr); }
+.mini-q .answer { font: 600 .94rem/1.2 var(--font); min-height: 46px; }
+.method-tag { display: inline-block; font: 600 .7rem/1 var(--font); padding: 4px 7px; border-radius: 6px; background: var(--accent-tint); color: var(--accent); margin-inline-end: 4px; }
+.src { font: var(--t-footnote); color: var(--label-2); }
+
+.q-text { font: var(--t-title3); line-height: 1.35; padding: 6px 4px 2px; }
+.deg-strip { display: grid; grid-template-columns: repeat(8, 44px); margin: 12px 0 6px; overflow: hidden; }
+.deg-strip span { text-align: center; font: 700 .94rem/1 var(--font-rounded); color: var(--accent); }
+.cur-pick { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; }
+.cur-pick .fn-chip { margin: 0; min-height: 44px; font-size: .94rem; background: color-mix(in srgb, var(--fn) 14%, transparent); color: var(--fn); }
+.cur-pick .fn-chip.main { background: var(--fn); color: #fff; }
+.ns-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+.ns-grid button { border-radius: 10px; padding: 9px 0; background: color-mix(in srgb, var(--fn) 12%, transparent); text-align: center; }
+.ns-grid b { display: block; font: 700 1.18rem/1.1 var(--font-rounded); color: var(--fn); }
+.ns-grid span { display: block; font: var(--t-caption); color: var(--label-2); margin-top: 3px; }
+.fn-chip:active, .ns-grid button:active { opacity: .6; }
+.next-row .row-play { margin-inline-start: 8px; }
 </style>
 </head>
 <body>
@@ -777,7 +820,7 @@ const CORE = (() => {
    ========================================================= */
 const STRINGS = {
   en: {
-    appName: "Ozen Pro", today: "Today", path: "Path", songs: "Songs", tools: "Tools", progress: "Progress", settings: "Settings",
+    appName: "Ozen Pro", learn: "Learn", today: "Today", path: "Path", songs: "Songs", tools: "Tools", progress: "Progress", settings: "Settings",
     dailyGoal: "Daily Goal", questions: "questions", streakDays: "{n}-day streak", streakNone: "Start a streak today", continueDaily: "Continue Daily Practice", startDaily: "Start Daily Practice", goalDone: "Goal reached · keep going",
     nextLesson: "Next Lesson", dailyPractice: "Daily Practice", reviewMistakes: "Review Mistakes", dailyFoot: "Built from your recent mistakes and the unit you’re on.",
     unitLesson: "Unit {u} · Lesson {l}", aboutMin: "about {n} min", backupDue: "Back up your progress", backupDueSub: "It’s been over a month. Safari can clear web app data.",
@@ -816,7 +859,7 @@ const STRINGS = {
     empty: "Nothing here yet", favEmpty: "Save results from the finders to practice them later.", all: "All", modules: "Modules", practice: "Practice"
   },
   he: {
-    appName: "אוזן פרו", today: "היום", path: "מסלול", songs: "שירים", tools: "כלים", progress: "התקדמות", settings: "הגדרות",
+    appName: "אוזן פרו", learn: "לימוד", today: "היום", path: "מסלול", songs: "שירים", tools: "כלים", progress: "התקדמות", settings: "הגדרות",
     dailyGoal: "יעד יומי", questions: "שאלות", streakDays: "רצף של {n} ימים", streakNone: "מתחילים רצף היום", continueDaily: "המשך תרגול יומי", startDaily: "התחל תרגול יומי", goalDone: "היעד הושג · אפשר להמשיך",
     nextLesson: "השיעור הבא", dailyPractice: "תרגול יומי", reviewMistakes: "חזרה על טעויות", dailyFoot: "נבנה מהטעויות האחרונות שלך ומהיחידה שאתה לומד.",
     unitLesson: "יחידה {u} · שיעור {l}", aboutMin: "כ-{n} דקות", backupDue: "כדאי לגבות את ההתקדמות", backupDueSub: "עבר יותר מחודש. Safari עלול למחוק נתוני אפליקציות ווב.",
@@ -863,7 +906,7 @@ const NAMES = {
     degree: { he: "דרגת תו בודד", en: "Scale Degrees" }, interval: { he: "אינטרוולים", en: "Intervals" }, dictation: { he: "הכתבה מלודית", en: "Melodic Dictation" },
     quality: { he: "איכות אקורד", en: "Chord Quality" }, jazz: { he: "הרחבות ג׳אז", en: "Jazz Extensions" }, inversion: { he: "היפוך לפי בס", en: "Inversions by Bass" },
     chorddeg: { he: "דרגות אקורד", en: "Chord Degrees" }, progression: { he: "מהלך", en: "Progressions" }, knownprog: { he: "מהלכים מוכרים", en: "Familiar Progressions" },
-    cadence: { he: "קדנצות", en: "Cadences" }, maqam: { he: "מקאמים ומודוסים", en: "Maqamat & Modes" }, playchord: { he: "נגן את האקורד", en: "Play the Chord" }, playprog: { he: "נגן את המהלך", en: "Play the Progression" }
+    cadence: { he: "קדנצות", en: "Cadences" }, maqam: { he: "מקאמים ומודוסים", en: "Maqamat & Modes" }, playchord: { he: "נגן את האקורד", en: "Play the Chord" }, playprog: { he: "נגן את המהלך", en: "Play the Progression" }, theory: { he: "תיאוריה", en: "Theory" }
   },
   maqam: {
     ajam: { he: "עג׳ם", en: "Ajam" }, nahawand: { he: "נהוונד", en: "Nahawand" }, kurd: { he: "כורד", en: "Kurd" }, hijaz: { he: "חיג׳אז", en: "Hijaz" }, nakriz: { he: "נכריז", en: "Nakriz" },
@@ -1127,6 +1170,7 @@ const ICONS = {
   finder: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 10.5h5M10.5 8v5"/>', chordIc: '<circle cx="8" cy="17" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="16" cy="7" r="2.2"/>',
   star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>', loop: '<path d="M4 12a6 6 0 0 1 6-6h8l-3-3M20 12a6 6 0 0 1-6 6H6l3 3"/>',
   chevL: '<path d="M14 5l-7 7 7 7"/>', chevR: '<path d="M10 5l7 7-7 7"/>', backup: '<path d="M12 3v12M8 11l4 4 4-4"/><path d="M5 15v4h14v-4"/>', drum: '<ellipse cx="12" cy="7" rx="8" ry="3"/><path d="M4 7v9c0 1.7 3.6 3 8 3s8-1.3 8-3V7"/>',
+  num: '<path d="M4.5 8.5 6.5 7v10M10 9a2.2 2.2 0 1 1 3.6 1.7L10 17h4.2M16.5 7.5h3.2l-2 3.2a2.6 2.6 0 1 1-1.9 4.4"/>',
   flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'
 };
 const icon = (n, cls = "") => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ""}</svg>`;
@@ -1157,7 +1201,7 @@ const DEFAULTS = () => ({
   lang: "auto", theme: "auto", noteStyle: null, goal: 30, keyMode: "fixed", input: "buttons", refA: 440, micThreshold: .012,
   mix: { piano: { vol: .9, mute: false }, drums: { vol: .8, mute: false }, bass: { vol: .8, mute: false }, metro: { vol: .7, mute: false } },
   kiyukSets: [{ id: "arabic", name: { he: "ערבית", en: "Arabic" }, def: -50, per: {} }], kiyukActive: "arabic",
-  stats: { mods: {}, days: {} }, review: [], path: { done: {}, passed: {} }, favs: [], onboarded: false, lastBackup: null, created: todayIso()
+  stats: { mods: {}, days: {} }, learn: { read: {}, quiz: {}, tests: {} }, review: [], path: { done: {}, passed: {} }, favs: [], onboarded: false, lastBackup: null, created: todayIso()
 });
 const state = Object.assign(DEFAULTS(), store.load() || {});
 const save = () => store.save(state);
@@ -1184,7 +1228,7 @@ function recordAnswer(sess, q, ok, chosen) {
     if (m.recent.length >= 10 && m.recent.reduce((a, b) => a + b, 0) >= 8 && m.level < modLevels(q.mod)) { m.level++; m.recent = []; levelUp = true; }
   }
   // spaced review
-  if (q.correct != null && q.type === "buttons") {
+  if (q.correct != null && q.type === "buttons" && q.mod !== "theory") {
     const ex = state.review.find(r => r.mod === q.mod && r.level === q.level && r.target === q.correct);
     if (!ok) { if (ex) { ex.box = 0; ex.due = addDays(todayIso(), 1); } else state.review.push({ mod: q.mod, level: q.level, target: q.correct, box: 0, due: addDays(todayIso(), 1) }); }
     else if (ex && q.forced) { ex.box++; ex.due = addDays(todayIso(), [1, 3, 7][Math.min(ex.box, 2)]); if (ex.box >= 3) state.review.splice(state.review.indexOf(ex), 1); }
@@ -1274,6 +1318,8 @@ function finishSession(s) {
   const n = s.results.length, c = s.results.filter(Boolean).length, score = n ? c / n : 0;
   if (s.kind === "lesson") { const arr = (state.path.done[s.unit] ||= []); if (!arr.includes(s.lesson)) arr.push(s.lesson); }
   if (s.kind === "test") { state.path.passed[s.unit] = Math.max(state.path.passed[s.unit] || 0, score); if (score >= .8) state.path.done[s.unit] = unitById(s.unit).lessons.map((_, i) => i); }
+  if (s.kind === "chq") { const ls = learnState(); ls.quiz[s.ch] = Math.max(ls.quiz[s.ch] || 0, score); }
+  if (s.kind === "ltest") { const ls = learnState(); ls.tests[s.part] = Math.max(ls.tests[s.part] || 0, score); }
   if (s.kind === "placement") {
     const block = k => s.results.slice(k * 3, k * 3 + 3).filter(Boolean).length >= 2;
     let u = 0; if (block(0)) { u = 2; if (block(1)) { u = 3; if (block(2)) { u = 4; if (block(3)) u = 5; } } }
@@ -1925,7 +1971,7 @@ const SCREENS = {
     const nlEx = nl && nl.i >= 0 ? nl.u.lessons[nl.i].ex : { mod: "chorddeg" }, weak = weakestMod();
     const backupOld = !state.lastBackup ? (state.created < addDays(todayIso(), -30)) : state.lastBackup < addDays(todayIso(), -30);
     return {
-      title: t("today"), large: true, sub: esc(dateLong(todayIso())),
+      title: t("today"), large: true, sub: esc(dateLong(todayIso())), trail: `<button class="nav-btn" data-action="push" data-screen="progress" aria-label="${t("progress")}">${icon("chart")}</button>`,
       html: `
         <div class="card">
           <div class="ring-wrap">${ringSvg(d.n / goal)}
@@ -2002,7 +2048,7 @@ const SCREENS = {
       s.q = genQuestion(s.items[s.idx], s);
       s.st = { done: false, chosen: null, ok: null, entered: [], slots: s.q.type === "slots" ? [s.q.target[0]] : [], sel: [], seqIdx: 0, seqOk: [], heard: null };
       const inputs = MOD.DEF[s.q.mod].inputs; if (!s.input || !inputs.includes(s.input)) s.input = inputs.includes(state.input) ? state.input : inputs[0];
-      if (s.q.type !== "chord" && s.q.type !== "chordseq") setTimeout(() => { if (SESS[sid]?.q && !SESS[sid].st.done) s.q.play("main"); }, 350);
+      if (s.q.type !== "chord" && s.q.type !== "chordseq" && !s.q.noAudio) { const q0 = s.q; setTimeout(() => { if (s.q === q0 && !s.st.done) q0.play("main"); }, 350); }
     }
     const q = s.q, st = s.st, def = MOD.DEF[q.mod], n = s.items.length;
     let body = "";
@@ -2012,8 +2058,8 @@ const SCREENS = {
     body += `<div class="topbar-progress"><i style="width:${(s.idx + (st.done ? 1 : 0)) / n * 100}%"></i></div>
       <div class="card"><div class="player">
         <div class="eyebrow">${esc(q.keyLabel || modName(q.mod))}</div>${big}
-        <button class="play" data-action="ex-play" data-k="main" aria-label="${t("playAgain")}">${icon("play")}</button>
-        <div class="why" style="text-align:center">${esc(tx(q.prompt))}</div>
+        ${q.noAudio ? "" : `<button class="play" data-action="ex-play" data-k="main" aria-label="${t("playAgain")}">${icon("play")}</button>`}
+        <div class="${q.noAudio ? "q-text" : "why"}" style="text-align:center">${esc(tx(q.prompt))}</div>
       </div></div>`;
     /* replay chips */
     const chips = [];
@@ -2022,7 +2068,7 @@ const SCREENS = {
     if (q.type !== "chord" && q.type !== "chordseq") chips.push(["slow", t("replaySlow")]);
     if (["degree", "interval", "quality", "jazz", "inversion", "chorddeg", "progression", "knownprog", "cadence"].includes(q.mod)) chips.push(["arp", t("replayArp")]);
     const canCompare = st.done && !st.ok && (q.compare && st.chosen != null || q.compareNotes || q.compareSlots);
-    body += `<div class="chips">${chips.map(([k, l]) => `<button class="chip" data-action="ex-play" data-k="${k}">${l}</button>`).join("")}${q.type !== "chord" && q.type !== "chordseq" ? `<button class="chip ${canCompare ? "on" : ""}" data-action="ex-compare" ${canCompare ? "" : "disabled"}>${t("replayCompare")}</button>` : ""}</div>`;
+    if (!q.noAudio) body += `<div class="chips">${chips.map(([k, l]) => `<button class="chip" data-action="ex-play" data-k="${k}">${l}</button>`).join("")}${q.type !== "chord" && q.type !== "chordseq" ? `<button class="chip ${canCompare ? "on" : ""}" data-action="ex-compare" ${canCompare ? "" : "disabled"}>${t("replayCompare")}</button>` : ""}</div>`;
     /* input mode */
     if (def.inputs.length > 1 && !st.done) body += `<div class="pad-x">${seg("ex-input", def.inputs.map(i => [i, t({ buttons: "inputButtons", keys: "inputKeys", mic: "inputMic" }[i])]), s.input, "wide")}</div>`;
     /* answers */
@@ -2131,7 +2177,7 @@ function exMicToggle(s) {
   rr();
 }
 function resultsView(s) {
-  const r = s.summary, passTxt = s.kind === "test" ? (r.score >= .8 ? t("passed") : t("notPassed")) : s.kind === "placement" ? t("placementDone", { u: s.placedAt }) : t("mistakesInReview");
+  const r = s.summary, passTxt = s.kind === "ltest" ? (r.score >= .8 ? tx({ he: "עברת את המבחן", en: "You passed" }) : tx({ he: "80% מסמן את החלק כמושלם. נסה שוב", en: "80% marks the part as mastered — try again" })) : s.kind === "chq" ? (r.score >= .66 ? tx({ he: "הפרק הושלם", en: "Chapter complete" }) : tx({ he: "כדאי לקרוא שוב ולנסות", en: "Worth rereading and trying again" })) : s.kind === "test" ? (r.score >= .8 ? t("passed") : t("notPassed")) : s.kind === "placement" ? t("placementDone", { u: s.placedAt }) : t("mistakesInReview");
   return {
     title: t("resultsTitle"), onLeave: () => AU.stopAll(),
     html: `<div class="results"><div class="hero-num num">${pct(r.score)}</div><div class="delta">${t("resultsSub", { c: numf(r.c), n: numf(r.n) })}</div>
@@ -2537,10 +2583,280 @@ function heatmap(mod) {
 }
 
 /* =========================================================
+   LEARN — theory chapters, degree pages, methods, chapter quizzes
+   and summary tests. Content is {he, en}.
+   ========================================================= */
+const FN = { I: "T", vi: "T", iii: "T", IV: "S", ii: "S", V: "D", "vii°": "D" };
+const FN_COLOR = { T: "var(--accent)", S: "var(--orange)", D: "var(--red)" };
+const FN_NAME = { T: L("טוניקה", "Tonic"), S: L("קדם־דומיננטה", "Pre-dominant"), D: L("דומיננטה", "Dominant") };
+const STRENGTH = { strong: L("הכי טבעי", "Strongest"), common: L("נפוץ", "Common"), color: L("צבע", "Color") };
+const STRENGTH_W = { strong: 90, common: 50, color: 24 };
+
+/* What comes next — based on the functional flowchart (Kostka–Payne / Open Music Theory) and rock-corpus findings */
+const NEXT = {
+  I: [["IV", "strong", L("יציאה מהבית אל הקדם־דומיננטה", "Leaving home toward the pre-dominant")], ["V", "strong", L("ישר אל המתח", "Straight to tension")], ["vi", "common", L("נשארים בבית, בצבע כהה יותר", "Staying home, in a darker color")], ["ii", "common", L("הכנה רכה לדומיננטה", "A soft setup for the dominant")]],
+  ii: [["V", "strong", L("השורש יורד בקווינטה: ii–V", "The root falls a fifth: ii–V")], ["vii°", "common", L("גם הוא דומיננטה", "Also a dominant")], ["I", "color", L("בפופ: דילוג על הדומיננטה", "In pop: skipping the dominant")]],
+  iii: [["vi", "strong", L("קווינטה יורדת: iii–vi", "A falling fifth: iii–vi")], ["IV", "common", L("צעד למעלה אל הקדם־דומיננטה", "A step up to the pre-dominant")]],
+  IV: [["V", "strong", L("מהכנה למתח", "From setup to tension")], ["I", "common", L("קדנצה פלגלית, נפוצה מאוד ברוק ובפופ", "Plagal close, very common in rock and pop")], ["ii", "common", L("נשארים בקדם־דומיננטה", "Staying in the pre-dominant")]],
+  V: [["I", "strong", L("קדנצה אותנטית: המתח נפתר", "Authentic cadence: tension resolves")], ["vi", "common", L("קדנצה מתעכבת: הפתעה", "Deceptive cadence: a surprise")], ["IV", "color", L("בבלוז ורוק: V–IV–I", "In blues and rock: V–IV–I")]],
+  vi: [["ii", "strong", L("קווינטה יורדת: vi–ii", "A falling fifth: vi–ii")], ["IV", "common", L("שליש למטה אל הקדם־דומיננטה", "A third down to the pre-dominant")], ["V", "common", L("ישר אל הדומיננטה", "Straight to the dominant")]],
+  "vii°": [["I", "strong", L("המוביל עולה הביתה", "The leading tone rises home")]]
+};
+
+/* Degree pages (major) */
+const DEGREES = [
+  { d: "1", fn: "T", name: L("טוניקה", "Tonic"), solf: L("דו", "Do"), feel: FEEL.deg["1"], to: [["1", "strong", L("המנוחה עצמה: כל התנועות מגיעות לכאן", "Rest itself: every motion ends here")]],
+    fnx: L("נמצא באקורדים I, IV ו-vi. כשהוא בבס, האקורד נשמע סגור.", "Part of I, IV and vi. In the bass, the chord sounds closed."), dox: L("'דו' הוא הבית. כשמאבדים את הדרך, שרים 'דו' ובודקים מה מתנגש.", "‘Do’ is home. When you lose your way, sing ‘do’ and hear what clashes."), nsx: L("אקורד 1: בכל סולם, האקורד שבונים על הטוניקה.", "Chord 1: in any key, the chord built on the tonic.") },
+  { d: "2", fn: "D", name: L("סופרטוניקה", "Supertonic"), solf: L("רה", "Re"), feel: FEEL.deg["2"], to: [["1", "strong", L("צעד למטה אל הבית", "A step down home")], ["3", "common", L("צעד למעלה אל תו יציב", "A step up to a stable note")]],
+    fnx: L("נמצא ב-V וב-ii, ולכן מתנהג כמו מתח קל.", "Part of V and ii, so it behaves like light tension."), dox: L("'רה' לא נח: הוא נשען על 'דו' או על 'מי'.", "‘Re’ doesn’t rest: it leans on ‘do’ or ‘mi’."), nsx: L("אקורד 2- (מינורי): בדו מז׳ור, Dm.", "Chord 2- (minor): in C major, Dm.") },
+  { d: "3", fn: "T", name: L("מדיאנטה", "Mediant"), solf: L("מי", "Mi"), feel: FEEL.deg["3"], to: [["2", "common", L("ירידה בצעד", "A step down")], ["4", "common", L("עלייה בצעד", "A step up")]],
+    fnx: L("חלק מאקורד הטוניקה, ולכן יציב. הוא שקובע אם הבית מז׳ורי.", "Part of the tonic chord, so it is stable. It decides that home is major."), dox: L("'מי' בהיר ויציב. במינור הוא יורד ל'מה' (♭3).", "‘Mi’ is bright and stable. In minor it drops to ‘me’ (♭3)."), nsx: L("אקורד 3- (מינורי): בדו מז׳ור, Em.", "Chord 3- (minor): in C major, Em.") },
+  { d: "4", fn: "S", name: L("סובדומיננטה", "Subdominant"), solf: L("פה", "Fa"), feel: FEEL.deg["4"], to: [["3", "strong", L("חצי טון למטה: נפתר אל 3", "A semitone down: resolves to 3")], ["5", "common", L("צעד למעלה אל עמוד התווך", "A step up to the pillar")]],
+    fnx: L("נמצא ב-IV וב-ii, וגם בספטימה של V7. לכן הוא בונה מתח שנפתר למטה.", "Part of IV and ii, and the seventh of V7. So it builds tension that resolves downward."), dox: L("'פה' נמשך ל'מי'. שירו פה, ותרגישו כמה הוא רוצה לרדת.", "‘Fa’ pulls to ‘mi’. Sing fa and feel how much it wants to fall."), nsx: L("אקורד 4: בדו מז׳ור, F.", "Chord 4: in C major, F.") },
+  { d: "5", fn: "D", name: L("דומיננטה", "Dominant"), solf: L("סול", "Sol"), feel: FEEL.deg["5"], to: [["1", "strong", L("קפיצה הביתה", "A leap home")], ["6", "common", L("צעד למעלה", "A step up")], ["4", "common", L("צעד למטה", "A step down")]],
+    fnx: L("השורש של V. גם חלק מאקורד הטוניקה, ולכן יציב כתו בודד.", "The root of V. Also part of the tonic chord, so it is stable as a single note."), dox: L("'סול' הוא עמוד תווך: יציב, אבל פתוח.", "‘Sol’ is a pillar: stable, but open."), nsx: L("אקורד 5: בדו מז׳ור, G.", "Chord 5: in C major, G.") },
+  { d: "6", fn: "S", name: L("סובמדיאנטה", "Submediant"), solf: L("לה", "La"), feel: FEEL.deg["6"], to: [["5", "strong", L("צעד למטה אל עמוד התווך", "A step down to the pillar")], ["7", "color", L("עלייה אל המוביל", "Rising to the leading tone")]],
+    fnx: L("נמצא ב-IV, ב-ii וב-vi. לכן הוא צובע את הקדם־דומיננטה.", "Part of IV, ii and vi, so it colors the pre-dominant."), dox: L("'לה' מתוק־מריר. במינור הוא יורד ל'לה במול' (♭6), כבד יותר.", "‘La’ is bittersweet. In minor it drops to ‘le’ (♭6), heavier."), nsx: L("אקורד 6- (מינורי): בדו מז׳ור, Am.", "Chord 6- (minor): in C major, Am.") },
+  { d: "7", fn: "D", name: L("צליל מוביל", "Leading tone"), solf: L("סי", "Ti"), feel: FEEL.deg["7"], to: [["1", "strong", L("חצי טון למעלה אל הבית", "A semitone up home")], ["5", "common", L("בתוך אקורד V", "Inside the V chord")], ["♭7", "color", L("במוזיקה מודלית ובפופ", "In modal music and pop")]],
+    fnx: L("נמצא ב-V וב-vii°, ולכן כל אקורד שמכיל אותו מושך הביתה.", "Part of V and vii°, so any chord that contains it pulls home."), dox: L("'סי' רוצה להפוך ל'דו'. שירו סי וחכו: האוזן משלימה לבד.", "‘Ti’ wants to become ‘do’. Sing ti and wait: your ear completes it."), nsx: L("אקורד 7° (מוקטן): בדו מז׳ור, B°. נדיר בפופ.", "Chord 7° (diminished): in C major, B°. Rare in pop.") }
+];
+
+/* Methods */
+const METHODS = [
+  { id: "functional", icon: "stack", color: "var(--accent)", t: L("הרמוניה פונקציונלית", "Functional Harmony"), sub: L("טוניקה, קדם־דומיננטה, דומיננטה", "Tonic, pre-dominant, dominant"),
+    who: L("הוגו ריימן, גרמניה, סוף המאה ה-19. היום הבסיס של רוב ספרי ההרמוניה, כמו Tonal Harmony של קוסטקה ופיין.", "Hugo Riemann, Germany, late 19th century. Today the basis of most harmony textbooks, such as Kostka and Payne’s Tonal Harmony."),
+    idea: L("כל אקורד בסולם ממלא אחד משלושה תפקידים. טוניקה היא בית, קדם־דומיננטה מכינה, דומיננטה מותחת וחוזרת הביתה. המהלכים הטבעיים זורמים בכיוון הזה, והחזקים שבהם מזיזים את השורש בקווינטה למטה.", "Every chord in a key plays one of three roles. Tonic is home, pre-dominant prepares, dominant creates tension and returns home. Natural progressions flow in that direction, and the strongest ones move the root down a fifth."),
+    good: L("עונה ישירות על 'מה התפקיד של האקורד' ו'מה יבוא אחריו'.", "Directly answers ‘what does this chord do’ and ‘what comes next’."),
+    how: L("כששומעים שיר, שאלו על כל אקורד: בית, הכנה או מתח? אחרי כמה שירים התשובה מגיעה מהר.", "When you hear a song, ask of each chord: home, setup or tension? After a few songs the answer comes quickly."),
+    mods: ["chorddeg", "cadence", "progression"], src: [["Function (music) — Wikipedia", "https://en.wikipedia.org/wiki/Function_(music)"], ["Open Music Theory: Harmonic Functions", "https://human.libretexts.org/Bookshelves/Music/Open_Music_Theory_1e/03:_Harmony/3.02:_Harmonic_Functions"]] },
+  { id: "hearing", icon: "target", color: "var(--pink)", t: L("שמיעה פונקציונלית ודו נייד", "Functional Hearing & Movable Do"), sub: L("כל דרגה והפתרון שלה", "Every degree and where it resolves"),
+    who: L("דו נייד: ג׳ון קרוון בבריטניה, ואחריו זולטן קודאי בהונגריה. שמיעה פונקציונלית: אלן בנבסט, ותוכנת Functional Ear Trainer.", "Movable do: John Curwen in Britain, then Zoltán Kodály in Hungary. Functional hearing: Alain Benbassat and his Functional Ear Trainer."),
+    idea: L("לכל דרגה יש תחושה קבועה ביחס לטוניקה, בכל סולם. ב'דו נייד' הטוניקה תמיד נקראת 'דו', כך שאותה מנגינה נשמעת ונקראת אותו דבר בכל סולם. בשיטת בנבסט שומעים קדנצה, אחריה תו, ומרגישים לאן הוא רוצה להיפתר.", "Each degree has a fixed feeling relative to the tonic, in any key. In movable do the tonic is always ‘do’, so a melody sounds and reads the same in every key. In Benbassat’s method you hear a cadence, then a note, and feel where it wants to resolve."),
+    good: L("בונה את הקשר בין צליל לתחושה, ולכן מאפשר לנגן מהאוזן.", "Builds the link between sound and feeling, which lets you play by ear."),
+    how: L("10 דקות ביום של זיהוי דרגות אחרי קדנצה. כשטועים, שרים מהתו את הדרך חזרה לטוניקה.", "10 minutes a day of naming degrees after a cadence. When you miss, sing your way from the note back to the tonic."),
+    mods: ["degree", "dictation", "interval"], src: [["Kodály method — Wikipedia", "https://en.wikipedia.org/wiki/Kodály_method"], ["Ear training: functional pitch recognition — Wikipedia", "https://en.wikipedia.org/wiki/Ear_training"]] },
+  { id: "nashville", icon: "num", color: "var(--green)", t: L("מספרי נאשוויל ונתוני פופ", "Nashville Numbers & Pop Data"), sub: L("1–4–5 בכל סולם, ומה בא אחרי מה", "1–4–5 in any key, and what comes next"),
+    who: L("נוצרה באולפני נאשוויל בשנות ה-50 וה-60 (ניל מתיוז, צ׳רלי מקוי). את הצד הסטטיסטי מספקים מאגרים כמו Hooktheory ומחקר של דה קלרק וטמפרלי על הרמוניה ברוק.", "Born in Nashville studios in the 1950s–60s (Neal Matthews, Charlie McCoy). The statistical side comes from databases like Hooktheory and de Clercq and Temperley’s study of rock harmony."),
+    idea: L("במקום שמות אקורדים כותבים מספרים לפי הדרגה: בסול מז׳ור G–C–D הוא 1–4–5. אותו תרשים מתאים לכל סולם. הנתונים מראים מה באמת קורה בשירים: אחרי 1, האקורד הנפוץ ביותר בפופ הוא 5, וברוק 4 נפוץ מאוד לפני 1.", "Instead of chord names you write numbers by degree: in G major, G–C–D is 1–4–5. The same chart works in any key. Data shows what really happens in songs: after 1, the most common chord in pop is 5, and in rock 4 is very common before 1."),
+    good: L("השיטה הכי מעשית לנגנים: מעבירים שיר לכל סולם בשנייה, ומבינים את המוזיקה שמנגנים בפועל.", "The most practical for players: transpose a song instantly, and understand the music you actually play."),
+    how: L("רשמו שירים שאתם מכירים כמספרים. אחרי עשרה שירים תתחילו לזהות את אותם מהלכים בכל מקום.", "Write songs you know as numbers. After ten songs you’ll spot the same progressions everywhere."),
+    mods: ["knownprog", "progression", "playprog"], src: [["Nashville Number System — Wikipedia", "https://en.wikipedia.org/wiki/Nashville_Number_System"], ["Hooktheory: chord patterns in 1,300 songs", "https://www.hooktheory.com/blog/i-analyzed-the-chords-of-1300-popular-songs-for-patterns-this-is-what-i-found/"], ["de Clercq & Temperley: A corpus analysis of rock harmony", "https://rockcorpus.midside.com/2011_paper/declercq_temperley_2011.pdf"]] }
+];
+
+/* Chapters: blocks are {p} text, or {b: block-type} interactive */
+const CHAPTERS = [
+  { id: 1, part: 1, min: 4, t: L("מה זו דרגה", "What a Degree Is"), blocks: [
+    { p: L("לסולם יש שבעה תווים. כל אחד מקבל מספר לפי המרחק שלו מהטוניקה: 1 הוא הטוניקה, ואחריו 2, 3 ועד 7. בדו מז׳ור, דו הוא 1 וסי הוא 7. בסול מז׳ור, סול הוא 1.", "A scale has seven notes. Each gets a number by its distance from the tonic: 1 is the tonic, then 2, 3 up to 7. In C major, C is 1 and B is 7. In G major, G is 1.") },
+    { b: "scale" },
+    { p: L("הדרגה מתארת יחס, לא צליל. לכן מנגינה של 1–2–3 נשמעת אותו דבר בכל סולם. מי שחושב בדרגות לומד שיר פעם אחת ומנגן אותו בכל סולם.", "A degree describes a relationship, not a pitch. So a 1–2–3 melody sounds the same in any key. If you think in degrees, you learn a song once and play it in any key.") },
+    { b: "names" }
+  ] },
+  { id: 2, part: 1, min: 6, t: L("המשמעות של כל דרגה", "What Each Degree Means"), blocks: [
+    { p: L("לכל דרגה יש 'אופי' קבוע. שלוש דרגות יציבות, כי הן בונות את אקורד הטוניקה: 1, 3 ו-5. ארבע אחרות לא יציבות ונמשכות אל השכנות היציבות שלהן. התחושה הזו נקראת נטייה.", "Every degree has a fixed character. Three are stable because they build the tonic chord: 1, 3 and 5. The other four are unstable and pull toward their stable neighbors. That pull is called a tendency.") },
+    { p: L("הנטיות החזקות ביותר הן בחצי טון: 7 עולה אל 1, ו-4 יורד אל 3. 6 יורד אל 5, ו-2 נשען על 1 או על 3. הקש על דרגה כדי לראות לאן היא הולכת ואיך כל שיטה מסבירה אותה.", "The strongest tendencies move by a semitone: 7 rises to 1, and 4 falls to 3. 6 falls to 5, and 2 leans on 1 or 3. Tap a degree to see where it goes and how each method explains it.") },
+    { b: "degrees" }
+  ] },
+  { id: 3, part: 1, min: 5, t: L("אקורדים על הדרגות", "Chords on the Degrees"), blocks: [
+    { p: L("על כל דרגה בונים אקורד מתווי הסולם, בקפיצות של טרצה: 1–3–5, 2–4–6 וכן הלאה. בסולם מז׳ור יוצא תמיד אותו דפוס: שלושה אקורדים מז׳וריים (I, IV, V), שלושה מינוריים (ii, iii, vi) ואחד מוקטן (vii°).", "On each degree you build a chord from scale notes, skipping by thirds: 1–3–5, 2–4–6 and so on. In a major key the pattern is always the same: three major chords (I, IV, V), three minor (ii, iii, vi) and one diminished (vii°).") },
+    { b: "diatonic" },
+    { p: L("ספרות רומיות גדולות מסמנות מז׳ור, קטנות מסמנות מינור. בשיטת נאשוויל כותבים 6- או 6m במקום vi.", "Uppercase Roman numerals mark major, lowercase mark minor. In Nashville numbers you write 6- or 6m instead of vi.") }
+  ] },
+  { id: 4, part: 2, min: 5, t: L("שלושת התפקידים", "The Three Functions"), blocks: [
+    { p: L("כל אקורד בסולם ממלא אחד משלושה תפקידים. טוניקה היא הבית: יציבה ולא צריכה לזוז. דומיננטה מכילה את המוביל (7), ולכן מושכת חזרה הביתה. קדם־דומיננטה מכינה את הדרך לדומיננטה.", "Every chord in a key plays one of three roles. Tonic is home: stable, with no need to move. Dominant contains the leading tone (7), so it pulls back home. Pre-dominant prepares the way to the dominant.") },
+    { b: "fnmap" },
+    { p: L("איך יודעים לאיזה תפקיד שייך אקורד? לפי התווים שבו. אקורד שמכיל את 7 ואת 2 הוא דומיננטה. אקורד שמכיל את 4 ואת 6 הוא קדם־דומיננטה. אקורד שחולק שני תווים עם I (vi, iii) מתנהג כמו בית.", "How do you know a chord’s role? By its notes. A chord with 7 and 2 is dominant. A chord with 4 and 6 is pre-dominant. A chord sharing two notes with I (vi, iii) behaves like home.") }
+  ] },
+  { id: 5, part: 2, min: 6, t: L("מה בא אחרי מה", "What Comes Next"), blocks: [
+    { p: L("המהלך הטבעי זורם בית ← הכנה ← מתח ← בית. בתוך הזרימה הזו, התנועה החזקה ביותר היא כשהשורש יורד בקווינטה: ⁦iii → vi → ii → V → I⁩. זו הסיבה ש-ii–V–I נשמע כל כך 'נכון'.", "The natural flow is home → setup → tension → home. Within that flow, the strongest motion is the root falling a fifth: iii → vi → ii → V → I. That’s why ii–V–I sounds so ‘right’.") },
+    { b: "next" },
+    { b: "playChain" },
+    { p: L("בפופ ובמוזיקה ישראלית החוקים רכים יותר: מהלכים כמו I–V–vi–IV חוזרים בלולאה, ו-IV הולך הרבה ישר ל-I. עדיין, הכיוון בית–הכנה–מתח עוזר לנחש את האקורד הבא.", "In pop and Israeli music the rules are softer: progressions like I–V–vi–IV loop, and IV often goes straight to I. Still, the home–setup–tension direction helps you guess the next chord.") }
+  ] },
+  { id: 6, part: 2, min: 4, t: L("קדנצות", "Cadences"), blocks: [
+    { p: L("קדנצה היא סוף של משפט מוזיקלי, כמו סימן פיסוק. אותנטית (V–I) היא נקודה. חצי (נעצרת על V) היא פסיק או שאלה. פלגלית (IV–I) היא סגירה רכה, 'אמן'. מתעכבת (V–vi) מבטיחה בית ומפתיעה.", "A cadence ends a musical phrase, like punctuation. Authentic (V–I) is a full stop. Half (stops on V) is a comma or a question. Plagal (IV–I) is a soft close, the ‘Amen’. Deceptive (V–vi) promises home and surprises.") },
+    { b: "cadences" }
+  ] },
+  { id: 7, part: 3, min: 5, t: L("מינור", "Minor"), blocks: [
+    { p: L("במינור הטבעי הדרגות 3, 6 ו-7 נמוכות בחצי טון. הבעיה: בלי 7 רגיל אין מוביל, ו-v המינורי לא מושך הביתה. לכן כמעט תמיד מגביהים את 7, וה-V הופך למז׳ורי. זה המינור ההרמוני.", "In natural minor, degrees 3, 6 and 7 are a semitone lower. The catch: without a regular 7 there’s no leading tone, and minor v doesn’t pull home. So 7 is almost always raised, and V becomes major. That’s harmonic minor.") },
+    { b: "minorCompare" },
+    { p: L("התפקידים זהים: i, ♭III ו-♭VI הם בית. iv ו-ii° הם הכנה. V ו-vii° הם מתח. ♭VII (בלי מוביל) נפוץ בפופ ובמוזיקה ים־תיכונית, ומוביל הביתה ברכות.", "The roles are the same: i, ♭III and ♭VI are home. iv and ii° prepare. V and vii° are tension. ♭VII (no leading tone) is common in pop and Mediterranean music and leads home gently.") }
+  ] },
+  { id: 8, part: 3, min: 5, t: L("פופ ורוק: מה הנתונים מראים", "Pop & Rock: What the Data Shows"), blocks: [
+    { p: L("ב-Hooktheory ניתחו אלפי שירי פופ: האקורד הנפוץ ביותר אחרי I הוא V. במחקר על רוק (דה קלרק וטמפרלי, 2011), IV הוא האקורד הנפוץ ביותר אחרי I, ונפוץ במיוחד לפני הטוניקה.", "Hooktheory analyzed thousands of pop songs: the most common chord after I is V. In a study of rock (de Clercq and Temperley, 2011), IV is the most common chord after I and especially common right before the tonic.") },
+    { p: L("המשמעות: בפופ ורוק, IV–I (פלגלי) חזק כמעט כמו V–I, ומהלכים כמו I–♭VII–IV ו-V–IV–I נשמעים טבעיים. מהלכים בלולאה כמו I–V–vi–IV מטשטשים את התפקידים, ולכן חשוב לזהות אותם כיחידה אחת.", "So in pop and rock, IV–I (plagal) is nearly as strong as V–I, and moves like I–♭VII–IV and V–IV–I sound natural. Looping progressions like I–V–vi–IV blur the roles, so it helps to recognize them as whole units.") },
+    { b: "popProgs" }
+  ] },
+  { id: 9, part: 3, min: 4, t: L("מספרי נאשוויל בפועל", "Nashville Numbers in Practice"), blocks: [
+    { p: L("כותבים כל אקורד כמספר הדרגה שלו. מינור מסומן במינוס (6-), מוקטן בעיגול (7°), ובס אחר בלוכסן (1/3). תרשים של 1 5 6- 4 מתנגן אותו דבר בכל סולם.", "Write each chord as its degree number. Minor gets a minus (6-), diminished a circle (7°), and another bass a slash (1/3). A chart of 1 5 6- 4 plays the same in any key.") },
+    { b: "nashville" }
+  ] }
+];
+const PARTS = [
+  { id: 1, t: L("מבחן מסכם: דרגות", "Summary Test: Degrees"), ch: [1, 2, 3], n: 10 },
+  { id: 2, t: L("מבחן מסכם: תפקידים ומהלכים", "Summary Test: Functions & Progressions"), ch: [4, 5, 6], n: 10 },
+  { id: 3, t: L("מבחן מסכם: מינור, פופ ונאשוויל", "Summary Test: Minor, Pop & Nashville"), ch: [7, 8, 9], n: 10 },
+  { id: 4, t: L("מבחן גמר", "Final Exam"), ch: [1, 2, 3, 4, 5, 6, 7, 8, 9], n: 20 }
+];
+
+/* ---------- Question bank. Each generator returns a buttons question. ---------- */
+const TQ = (() => {
+  const { pick, rnd, shuffle, mod12 } = CORE;
+  const KEYS = [0, 7, 2, 9, 5, 10, 4];
+  const opts = (correct, pool, n = 4) => shuffle([correct, ...shuffle(pool.filter(x => x !== correct)).slice(0, n - 1)]);
+  const text = (prompt, answers, correct, why, extra = {}) => ({ type: "buttons", noAudio: true, list: answers.some(a => tx(a.label || a).length > 8), prompt, answers: answers.map((a, i) => ({ id: a.id ?? String(i), label: tx(a.label ?? a) })), correct, why, ...extra });
+  const mc = (q, ans, ci, why) => () => { const order = shuffle(ans.map((a, i) => ({ id: String(i), label: a }))); return text(q, order, String(ci), why); };
+  const majName = (kpc, deg) => { const tok = CORE.DIATONIC.major[deg - 1]; return CORE.romanChord(tok, kpc).name; };
+  const G = {
+    1: [
+      () => { const k = pick(KEYS), d = 1 + rnd(7), pc = mod12(k + CORE.SCALES.major[d - 1]); const o = opts(String(d), ["1", "2", "3", "4", "5", "6", "7"]); return text({ he: `ב-${nn(k)} מז׳ור, איזו דרגה היא ${nn(pc)}?`, en: `In ${nn(k)} major, which degree is ${nn(pc)}?` }, o.map(x => ({ id: x, label: x })), String(d), { he: `${nn(k)} הוא 1, וסופרים בסולם עד ${nn(pc)}.`, en: `${nn(k)} is 1; count up the scale to ${nn(pc)}.` }); },
+      () => { const k = pick(KEYS), d = 2 + rnd(6), pc = mod12(k + CORE.SCALES.major[d - 1]); const pool = CORE.SCALES.major.map(s => nn(mod12(k + s))); const o = opts(nn(pc), pool); return text({ he: `מה דרגה ${d} ב-${nn(k)} מז׳ור?`, en: `What is degree ${d} in ${nn(k)} major?` }, o.map(x => ({ id: x, label: x })), nn(pc), { he: `סופרים ${d} תווים בסולם מ-${nn(k)}.`, en: `Count ${d} notes up the scale from ${nn(k)}.` }); },
+      mc(L("איך נקראת דרגה 5?", "What is degree 5 called?"), [L("דומיננטה", "Dominant"), L("סובדומיננטה", "Subdominant"), L("מדיאנטה", "Mediant"), L("צליל מוביל", "Leading tone")], 0, L("דרגה 5 היא הדומיננטה, והאקורד עליה הוא V.", "Degree 5 is the dominant, and its chord is V.")),
+      mc(L("למה כדאי לחשוב בדרגות ולא בשמות תווים?", "Why think in degrees rather than note names?"), [L("אותו שיר נקרא אותו דבר בכל סולם", "A song reads the same in any key"), L("כי זה מהיר יותר לכתוב", "Because it’s faster to write"), L("כי כך מכוונים קליד", "Because that’s how you tune a keyboard"), L("אין לזה יתרון", "There’s no advantage")], 0, L("דרגה היא יחס לטוניקה, ולכן לא משתנה כשמחליפים סולם.", "A degree is a relation to the tonic, so it doesn’t change with the key."))
+    ],
+    2: [
+      () => { const d = pick(["7", "4", "6", "2"]), to = { "7": "1", "4": "3", "6": "5", "2": "1" }[d]; const o = opts(to, ["1", "2", "3", "5", "6"]); return text({ he: `לאן נוטה דרגה ${d} להיפתר?`, en: `Where does degree ${d} tend to resolve?` }, o.map(x => ({ id: x, label: x })), to, DEGREES.find(x => x.d === d).to[0][2]); },
+      mc(L("אילו דרגות יציבות במז׳ור?", "Which degrees are stable in major?"), [L("1, 3 ו-5", "1, 3 and 5"), L("2, 4 ו-6", "2, 4 and 6"), L("4 ו-7", "4 and 7"), L("כולן באותה מידה", "All equally")], 0, L("1, 3 ו-5 בונים את אקורד הטוניקה.", "1, 3 and 5 build the tonic chord.")),
+      mc(L("אילו שתי נטיות הן בחצי טון?", "Which two tendencies move by a semitone?"), [L("7 ← 1 ו-4 ← 3", "7 → 1 and 4 → 3"), L("5 ← 1 ו-2 ← 3", "5 → 1 and 2 → 3"), L("6 ← 5 ו-3 ← 2", "6 → 5 and 3 → 2"), L("אין כאלה", "None")], 0, L("במז׳ור, חצאי הטון הם בין 3 ל-4 ובין 7 ל-1.", "In major, the semitones are between 3–4 and 7–1.")),
+      () => { const q = MOD.DEF.degree.gen(3, { keyMode: "changing" }); return { ...q, prompt: { he: "קדנצה, ואז תו. איזו דרגה?", en: "A cadence, then a note. Which degree?" } }; }
+    ],
+    3: [
+      () => { const d = 1 + rnd(7), tok = CORE.DIATONIC.major[d - 1], q = d === 7 ? "dim" : ["I", "IV", "V"].includes(tok) ? "maj" : "min"; return text({ he: `באיזו איכות האקורד שנבנה על דרגה ${d} בסולם מז׳ור?`, en: `What quality is the chord built on degree ${d} in a major key?` }, ["maj", "min", "dim"].map(x => ({ id: x, label: tx(NAMES.qual[x]) })), q, { he: `${tok}: ${tx(NAMES.qual[q])}.`, en: `${tok}: ${tx(NAMES.qual[q])}.` }); },
+      () => { const k = pick(KEYS), d = pick([2, 4, 5, 6]), right = majName(k, d), pool = [1, 2, 3, 4, 5, 6].map(x => majName(k, x)); const o = opts(right, pool); return text({ he: `מה האקורד על דרגה ${d} ב-${nn(k)} מז׳ור?`, en: `What is the chord on degree ${d} in ${nn(k)} major?` }, o.map(x => ({ id: x, label: x })), right, { he: `${CORE.DIATONIC.major[d - 1]} ב-${nn(k)}: ${right}.`, en: `${CORE.DIATONIC.major[d - 1]} in ${nn(k)}: ${right}.` }); },
+      mc(L("כמה אקורדים מז׳וריים יש בסולם מז׳ור?", "How many major chords are in a major key?"), [L("3: I, IV, V", "3: I, IV, V"), L("4", "4"), L("2", "2"), L("7", "7")], 0, L("I, IV ו-V מז׳וריים; ii, iii ו-vi מינוריים; vii° מוקטן.", "I, IV and V are major; ii, iii and vi minor; vii° diminished."))
+    ],
+    4: [
+      () => { const tok = pick(Object.keys(FN)); return text({ he: `מה התפקיד של ${tok}?`, en: `What is the function of ${tok}?` }, ["T", "S", "D"].map(x => ({ id: x, label: tx(FN_NAME[x]) })), FN[tok], { he: `${tok} שייך ל${tx(FN_NAME[FN[tok]])}.`, en: `${tok} belongs to ${tx(FN_NAME[FN[tok]])}.` }); },
+      () => { const tok = pick(Object.keys(FN)), k = 55 + rnd(10); const q = text({ he: "שמע: קדנצה ואז אקורד. מה התפקיד שלו?", en: "Listen: a cadence, then a chord. What is its function?" }, ["T", "S", "D"].map(x => ({ id: x, label: tx(FN_NAME[x]) })), FN[tok], { he: `זה היה ${tok}: ${tx(FN_NAME[FN[tok]])}.`, en: `That was ${tok}: ${tx(FN_NAME[FN[tok]])}.` });
+        return { ...q, noAudio: false, tonic: k, keyLabel: MOD.keyName(mod12(k), "major"), play: () => AU.playSeq([...MOD.chordEvents(["I", "IV", "V", "I"], k, { dur: .5 }), ...MOD.chordEvents([tok], k, { t0: 2.3, dur: 1.5 })]) }; },
+      mc(L("איזה תו נותן לדומיננטה את המשיכה הביתה?", "Which note gives the dominant its pull home?"), [L("המוביל, דרגה 7", "The leading tone, degree 7"), L("דרגה 3", "Degree 3"), L("דרגה 6", "Degree 6"), L("דרגה 1", "Degree 1")], 0, L("7 רוצה לעלות חצי טון אל 1.", "7 wants to rise a semitone to 1.")),
+      mc(L("למה vi יכול להחליף את I?", "Why can vi substitute for I?"), [L("הוא חולק איתו שני תווים", "It shares two notes with it"), L("הוא מז׳ורי", "It is major"), L("הוא מכיל את 7", "It contains 7"), L("הוא תמיד בא בסוף", "It always comes last")], 0, L("ב-דו מז׳ור, Am ו-C חולקים את דו ומי.", "In C major, Am and C share C and E."))
+    ],
+    5: [
+      () => { const cur = pick(Object.keys(NEXT).filter(k => NEXT[k].length > 1)), best = NEXT[cur][0][0], pool = ["I", "ii", "iii", "IV", "V", "vi", "vii°"].filter(x => x !== cur); const o = opts(best, pool); return text({ he: `אחרי ${cur}, מה ההמשך הכי טבעי?`, en: `After ${cur}, what is the most natural next chord?` }, o.map(x => ({ id: x, label: x })), best, NEXT[cur][0][2]); },
+      mc(L("איזו תנועת שורש היא החזקה ביותר?", "Which root motion is strongest?"), [L("קווינטה למטה", "Down a fifth"), L("סקונדה למעלה", "Up a step"), L("טרצה למטה", "Down a third"), L("טריטון", "A tritone")], 0, L("ii → V → I: כל שורש יורד בקווינטה.", "ii → V → I: each root falls a fifth.")),
+      mc(L("מה הסדר הטבעי של התפקידים?", "What is the natural order of the functions?"), [L("בית ← הכנה ← מתח ← בית", "Home → setup → tension → home"), L("מתח ← בית ← הכנה", "Tension → home → setup"), L("הכנה ← בית ← מתח", "Setup → home → tension"), L("אין סדר", "There is no order")], 0, L("T ← S ← D ← T.", "T → S → D → T."))
+    ],
+    6: [
+      () => { const id = pick(["authentic", "plagal", "deceptive", "half"]), end = { authentic: "V–I", plagal: "IV–I", deceptive: "V–vi", half: "…–V" }[id]; return text({ he: `משפט שנגמר ב-${end}. איזו קדנצה?`, en: `A phrase ending ${end}. Which cadence?` }, ["authentic", "plagal", "deceptive", "half"].map(x => ({ id: x, label: tx(NAMES.cadence[x]) })), id, null); },
+      () => { const q = MOD.DEF.cadence.gen(3, { keyMode: "changing" }); return q; },
+      mc(L("איזו קדנצה נשמעת כמו שאלה פתוחה?", "Which cadence sounds like an open question?"), [L("חצי", "Half"), L("אותנטית", "Authentic"), L("פלגלית", "Plagal"), L("מתעכבת", "Deceptive")], 0, L("קדנצת חצי נעצרת על V, ולא חוזרת הביתה.", "A half cadence stops on V and doesn’t return home."))
+    ],
+    7: [
+      mc(L("למה מגביהים את דרגה 7 במינור?", "Why raise degree 7 in minor?"), [L("כדי שיהיה מוביל ו-V יהיה מז׳ורי", "To get a leading tone and a major V"), L("כדי שיישמע שמח", "To sound happy"), L("כי כך כתוב בסולם הטבעי", "Because natural minor says so"), L("כדי להימנע מ-iv", "To avoid iv")], 0, L("ב-לה מינור, סול# הופך את Em ל-E.", "In A minor, G♯ turns Em into E.")),
+      () => { const k = pick([9, 2, 4, 7]), right = CORE.romanChord("♭VI", k).name, pool = ["i", "iv", "V", "♭III", "♭VII"].map(t => CORE.romanChord(t, k).name); const o = opts(right, pool); return text({ he: `מה ♭VI ב-${nn(k)} מינור?`, en: `What is ♭VI in ${nn(k)} minor?` }, o.map(x => ({ id: x, label: x })), right, null); },
+      mc(L("איזה תפקיד יש ל-iv במינור?", "What function does iv have in minor?"), [L("קדם־דומיננטה", "Pre-dominant"), L("טוניקה", "Tonic"), L("דומיננטה", "Dominant"), L("אין לו תפקיד", "None")], 0, L("כמו IV במז׳ור: הכנה לדומיננטה.", "Like IV in major: it prepares the dominant."))
+    ],
+    8: [
+      mc(L("לפי Hooktheory, איזה אקורד בא הכי הרבה אחרי I בפופ?", "According to Hooktheory, which chord most often follows I in pop?"), [L("V", "V"), L("vii°", "vii°"), L("iii", "iii"), L("♭II", "♭II")], 0, L("V אחרי I, בכ-31% מהמקרים במאגר.", "V after I, about 31% of the time in their database.")),
+      mc(L("איזו קדנצה נפוצה במיוחד ברוק?", "Which cadence is especially common in rock?"), [L("פלגלית, IV–I", "Plagal, IV–I"), L("פריגית", "Phrygian"), L("מתעכבת", "Deceptive"), L("אין קדנצות ברוק", "Rock has no cadences")], 0, L("במחקר של דה קלרק וטמפרלי, IV נפוץ מאוד לפני I.", "In de Clercq and Temperley’s study, IV is very common before I.")),
+      () => { const p = pick(["axis", "fifties", "mixo", "andalus"]), right = CORE.PROGS.find(x => x.id === p).p.join("–"), pool = CORE.PROGS.slice(0, 10).map(x => x.p.slice(0, 4).join("–")); const o = opts(right, pool); const s = FEELCARDS["prog:" + p].songs[0]; return text({ he: `באיזה מהלך משתמש ${SONG_REF[s].title}?`, en: `Which progression does ${SONG_REF[s].title} use?` }, o.map(x => ({ id: x, label: x })), right, FEELCARDS["prog:" + p].words); }
+    ],
+    9: [
+      () => { const k = pick(KEYS), d = pick([1, 2, 4, 5, 6]), right = majName(k, d), pool = [1, 2, 3, 4, 5, 6].map(x => majName(k, x)); const o = opts(right, pool); const ns = d + (["ii", "iii", "vi"].includes(CORE.DIATONIC.major[d - 1]) ? "-" : ""); return text({ he: `ב-${nn(k)} מז׳ור, מה זה ${ns}?`, en: `In ${nn(k)} major, what is ${ns}?` }, o.map(x => ({ id: x, label: x })), right, null); },
+      () => { const k = pick(KEYS), seq = pick([[1, 5, 6, 4], [1, 6, 4, 5], [1, 4, 5, 5], [6, 4, 1, 5]]); const right = seq.map(d => majName(k, d)).join(" "); const wrong = [seq.map(d => majName(mod12(k + 7), d)).join(" "), seq.map(d => majName(mod12(k + 5), d)).join(" "), [...seq].reverse().map(d => majName(k, d)).join(" ")];
+        const lab = seq.map(d => d + (["ii", "iii", "vi"].includes(CORE.DIATONIC.major[d - 1]) ? "-" : "")).join(" "); return text({ he: `התרשים ${lab} ב-${nn(k)} מז׳ור הוא:`, en: `The chart ${lab} in ${nn(k)} major is:` }, shuffle([right, ...wrong]).map(x => ({ id: x, label: x })), right, null); },
+      mc(L("איך מסמנים אקורד מינורי בשיטת נאשוויל?", "How is a minor chord written in Nashville numbers?"), [L("במינוס: 6-", "With a minus: 6-"), L("בעיגול: 6°", "With a circle: 6°"), L("בספרה רומית גדולה", "With an uppercase Roman numeral"), L("לא מסמנים", "It isn’t marked")], 0, L("6- או 6m. עיגול מסמן מוקטן.", "6- or 6m. A circle marks diminished."))
+    ]
+  };
+  function gen(ch) { const q = pick(G[ch])(); q.mod = "theory"; q.level = 1; q.ch = ch; return q; }
+  return { gen, G };
+})();
+MOD.DEF.theory = { levels: [1], inputs: ["buttons"], gen: () => TQ.gen(1 + CORE.rnd(9)) };
+
+/* Sessions for chapter quizzes and summary tests */
+function theorySession(kind, chs, n, title, extra = {}) {
+  const items = Array.from({ length: n }, (_, i) => ({ mod: "theory", ch: chs[i % chs.length] }));
+  const sid = newSession({ kind, title, items: CORE.shuffle(items), ...extra });
+  SESS[sid].genOverride = spec => TQ.gen(spec.ch);
+  push("exercise", { sid });
+}
+const learnState = () => (state.learn ||= { read: {}, quiz: {}, tests: {} });
+function nextChapter() { const ls = learnState(); return CHAPTERS.find(c => !(ls.quiz[c.id] >= .66)) || null; }
+
+/* ---------- Learn screens ---------- */
+function fnChip(tok, main = false) { return `<button class="fn-chip ${main ? "main" : ""}" data-action="lr-chord" data-tok="${esc(tok)}"><bdi>${esc(tok)}</bdi></button>`; }
+const LEARN_BLOCKS = {
+  scale: () => { const marks = {}; CORE.SCALES.major.forEach((s, i) => marks[60 + s] = i === 0 ? "root" : "scale"); marks[72] = "root";
+    return `<div class="card"><div class="eyebrow">${tx({ he: "דו מז׳ור, ודרגה מעל כל תו", en: "C major, with the degree on each note" })}</div><div class="deg-strip" dir="ltr">${[1, 2, 3, 4, 5, 6, 7, 1].map(d => `<span>${d}</span>`).join("")}</div>${kbHtml("lr", { start: 60, octaves: 1, marks, labels: "names", quarter: false, height: 120 })}
+      <div class="btn-row" style="margin:12px 0 0"><button class="btn tinted" data-action="lr-scale" data-k="0">${icon("play")} ${tx({ he: "בדו", en: "In C" })}</button><button class="btn tinted" data-action="lr-scale" data-k="7">${icon("play")} ${tx({ he: "בסול", en: "In G" })}</button></div></div>`; },
+  names: () => `<div class="list">${DEGREES.map(g => `<button class="row" data-action="open-degree" data-d="${g.d}"><span class="icon-tile t" style="background:${FN_COLOR[g.fn]}">${g.d}</span><span class="row-body"><span class="row-text"><span class="row-title">${esc(tx(g.name))}</span><span class="row-sub">${esc(tx(g.solf))} · ${esc(tx(g.feel))}</span></span>${chev()}</span></button>`).join("")}</div>`,
+  degrees: () => LEARN_BLOCKS.names(),
+  diatonic: () => `<div class="list">${CORE.DIATONIC.major.map((tok, i) => { const r = CORE.romanChord(tok, 0); return `<button class="row" data-action="lr-chord" data-tok="${esc(tok)}"><span class="icon-tile t" style="background:${FN_COLOR[FN[tok]]}"><bdi>${esc(tok)}</bdi></span><span class="row-body"><span class="row-text"><span class="row-title" dir="ltr" style="text-align:start">${esc(r.name)}</span><span class="row-sub">${esc(tx(NAMES.qual[r.q]))} · ${tx({ he: "נאשוויל", en: "Nashville" })} ${i + 1}${r.q === "min" ? "-" : r.q === "dim" ? "°" : ""}</span></span>${icon("play", "row-play")}</span></button>`; }).join("")}</div><div class="section-foot">${tx({ he: "בדו מז׳ור. הצבע מסמן את התפקיד: סגול טוניקה, כתום קדם־דומיננטה, אדום דומיננטה.", en: "In C major. Color marks the function: indigo tonic, orange pre-dominant, red dominant." })}</div>`,
+  fnmap: () => `<div class="card"><div class="eyebrow">${tx({ he: "מפת התפקידים · הקש כדי לשמוע", en: "Function map · tap to hear" })}</div><div class="fn-map">
+      <div class="fn-col fn-T"><h4>${tx(FN_NAME.T)}</h4>${fnChip("I", true)}${fnChip("vi")}${fnChip("iii")}</div>
+      <div class="fn-col fn-S"><h4>${tx(FN_NAME.S)}</h4>${fnChip("IV", true)}${fnChip("ii")}</div>
+      <div class="fn-col fn-D"><h4>${tx(FN_NAME.D)}</h4>${fnChip("V", true)}${fnChip("vii°")}</div></div>
+      <div class="fn-flow"><span class="fn-T"><b>${tx({ he: "בית", en: "Home" })}</b></span><span class="ar">${document.dir === "rtl" ? "←" : "→"}</span><span class="fn-S"><b>${tx({ he: "הכנה", en: "Setup" })}</b></span><span class="ar">${document.dir === "rtl" ? "←" : "→"}</span><span class="fn-D"><b>${tx({ he: "מתח", en: "Tension" })}</b></span><span class="ar">${document.dir === "rtl" ? "←" : "→"}</span><span class="fn-T"><b>${tx({ he: "בית", en: "Home" })}</b></span></div></div>`,
+  next: ui => { const cur = ui.cur || "ii", fn = FN[cur];
+    return `<div class="card fn-${fn}"><div class="eyebrow">${tx({ he: "בחר אקורד נוכחי", en: "Pick the current chord" })}</div><div class="cur-pick" dir="ltr">${Object.keys(NEXT).map(k => `<button class="fn-chip fn-${FN[k]} ${k === cur ? "main" : ""}" data-action="lr-cur" data-v="${esc(k)}">${esc(k)}</button>`).join("")}</div>
+      <div class="delta" style="margin-top:10px">${tx(FN_NAME[fn])} · ${tx({ he: "בדו מז׳ור", en: "in C major" })}: <bdi>${esc(CORE.romanChord(cur, 0).name)}</bdi></div></div>
+      <div class="section">${sectionHead(tx({ he: "האפשרויות הבאות", en: "What can come next" }))}<div class="list">${NEXT[cur].map(([n, s, why]) => `<button class="row next-row fn-${FN[n] || "S"}" data-action="lr-next" data-a="${esc(cur)}" data-b="${esc(n)}"><span class="icon-tile t" style="background:${FN_COLOR[FN[n]] || "var(--gray)"}"><bdi>${esc(n)}</bdi></span><span class="row-body"><span class="row-text"><span class="row-title"><bdi>${esc(n)}</bdi> · ${tx(STRENGTH[s])}</span><span class="row-sub">${esc(tx(why))}</span><span class="bar"><i style="width:${STRENGTH_W[s]}%"></i></span></span>${icon("play", "row-play")}</span></button>`).join("")}</div>
+      <div class="section-foot">${tx({ he: "הדירוג לפי מפת המהלכים של ההרמוניה הפונקציונלית (קוסטקה ופיין, Open Music Theory), עם הממצאים על פופ ורוק.", en: "Ranked by the functional progression map (Kostka & Payne, Open Music Theory), with pop and rock findings." })}</div></div>`; },
+  playChain: () => `<div class="pad"><button class="btn" data-action="lr-prog" data-p="I,vi,ii,V,I">${icon("play")} ${tx({ he: "נגן", en: "Play" })} <bdi>I – vi – ii – V – I</bdi></button><button class="btn gray" style="margin-top:8px" data-action="lr-prog" data-p="iii,vi,ii,V,I">${icon("play")} <bdi>iii – vi – ii – V – I</bdi></button></div>`,
+  cadences: () => `<div class="list">${["authentic", "half", "plagal", "deceptive"].map(c => `<button class="row" data-action="lr-prog" data-p="${CORE.CADENCES[c].major.join(",")}">${tile("cadence", "var(--brown)")}<span class="row-body"><span class="row-text"><span class="row-title">${tx(NAMES.cadence[c])}</span><span class="row-sub" dir="ltr" style="text-align:start">${CORE.CADENCES[c].major.join(" – ")}</span></span>${icon("play", "row-play")}</span></button>`).join("")}</div>`,
+  minorCompare: () => `<div class="list"><button class="row" data-action="lr-prog" data-p="vi,ii,iii,vi" data-k="9" data-rel="1">${tile("play", "var(--gray)")}<span class="row-body"><span class="row-text"><span class="row-title">${tx({ he: "מינור טבעי", en: "Natural minor" })}</span><span class="row-sub" dir="ltr" style="text-align:start">i – iv – v – i · Am Dm Em Am</span></span></span></button>
+      <button class="row" data-action="lr-prog" data-p="vi,ii,III,vi" data-rel="1">${tile("play", "var(--red)")}<span class="row-body"><span class="row-text"><span class="row-title">${tx({ he: "מינור הרמוני", en: "Harmonic minor" })}</span><span class="row-sub" dir="ltr" style="text-align:start">i – iv – V – i · Am Dm E Am</span></span></span></button></div>`,
+  popProgs: () => `<div class="list">${["axis", "fifties", "mixo", "three"].map(p => `<button class="row" data-action="feel" data-card="prog:${p}">${tile("note", "var(--pink)")}<span class="row-body"><span class="row-text"><span class="row-title">${esc(tx(NAMES.prog[p]))}</span><span class="row-sub">${esc(tx(FEELCARDS["prog:" + p].words))}</span></span>${chev()}</span></button>`).join("")}</div>`,
+  nashville: ui => { const k = ui.nk ?? 7; return `<div class="card"><label class="row" style="padding:0;min-height:44px"><span class="row-body" style="border:0"><span class="row-text">${tx({ he: "סולם", en: "Key" })}</span><select data-change="lr-nk">${[0, 7, 2, 9, 4, 5, 10, 3].map(x => `<option value="${x}" ${x === k ? "selected" : ""}>${esc(nn(x))} ${tx(NAMES.scale.major)}</option>`).join("")}</select></span></label>
+      <div class="ns-grid" dir="ltr">${CORE.DIATONIC.major.map((tok, i) => { const r = CORE.romanChord(tok, k); return `<button data-action="lr-chord" data-tok="${esc(tok)}" data-k="${k}" class="fn-${FN[tok]}"><b>${i + 1}${r.q === "min" ? "-" : r.q === "dim" ? "°" : ""}</b><span>${esc(r.name)}</span></button>`; }).join("")}</div>
+      <button class="btn tinted" style="margin-top:12px" data-action="lr-prog" data-p="I,V,vi,IV" data-k="${k}">${icon("play")} <bdi dir="ltr">1 5 6- 4</bdi></button></div>`; }
+};
+Object.assign(SCREENS, {
+  learn() {
+    const ls = learnState(), nc = nextChapter(), done = CHAPTERS.filter(c => ls.quiz[c.id] >= .66).length;
+    return {
+      title: t("learn"), large: true,
+      html: `${nc ? `<div class="card"><div class="eyebrow">${tx({ he: "ממשיכים מאיפה שעצרת", en: "Pick up where you left off" })}</div><div class="headline">${tx({ he: "פרק", en: "Chapter" })} ${nc.id} · ${esc(tx(nc.t))}</div>
+          <div class="progress"><i style="width:${done / CHAPTERS.length * 100}%;background:var(--accent)"></i></div><div class="delta" style="margin-top:6px">${tx({ he: `${done} מתוך ${CHAPTERS.length} פרקים`, en: `${done} of ${CHAPTERS.length} chapters` })}</div>
+          <button class="btn" data-action="open-chapter" data-id="${nc.id}">${ls.read[nc.id] ? tx({ he: "המשך לקרוא", en: "Continue Reading" }) : tx({ he: "התחל לקרוא", en: "Start Reading" })}</button></div>` : ""}
+        <div class="section">${sectionHead(tx({ he: "שלוש שיטות, אותה מוזיקה", en: "Three Methods, One Music" }))}<div class="list">${METHODS.map(m => `<button class="row" data-action="open-method" data-id="${m.id}">${tile(m.icon, m.color)}<span class="row-body"><span class="row-text"><span class="row-title">${esc(tx(m.t))}</span><span class="row-sub">${esc(tx(m.sub))}</span></span>${chev()}</span></button>`).join("")}</div></div>
+        <div class="section">${sectionHead(tx({ he: "פרקים", en: "Chapters" }))}<div class="list">${CHAPTERS.map(c => { const ok = ls.quiz[c.id] >= .66, cur = nc && nc.id === c.id; return `<button class="row" data-action="open-chapter" data-id="${c.id}">${ok ? `<span class="icon-tile" style="background:var(--green)">${icon("check")}</span>` : `<span class="icon-tile t ${cur ? "" : "locked"}" style="${cur ? "background:var(--accent)" : ""}">${c.id}</span>`}<span class="row-body"><span class="row-text"><span class="row-title">${esc(tx(c.t))}</span><span class="row-sub">${tx({ he: `כ-${c.min} דקות`, en: `about ${c.min} min` })}${ls.quiz[c.id] != null ? " · " + pct(ls.quiz[c.id]) : ""}</span></span>${chev()}</span></button>`; }).join("")}</div></div>
+        <div class="section">${sectionHead(tx({ he: "מבחנים מסכמים", en: "Summary Tests" }))}<div class="list">${PARTS.map(p => { const b = ls.tests[p.id]; return `<button class="row" data-action="part-test" data-id="${p.id}">${tile("flag", b >= .8 ? "var(--green)" : p.id === 4 ? "var(--purple)" : "var(--orange)")}<span class="row-body"><span class="row-text"><span class="row-title">${esc(tx(p.t))}</span><span class="row-sub">${tx({ he: `${p.n} שאלות · פרקים ${p.ch[0]}–${p.ch[p.ch.length - 1]}`, en: `${p.n} questions · chapters ${p.ch[0]}–${p.ch[p.ch.length - 1]}` })}${b != null ? " · " + tx({ he: "שיא ", en: "best " }) + pct(b) : ""}</span></span>${chev()}</span></button>`; }).join("")}</div>
+          <div class="section-foot">${tx({ he: "80% ומעלה מסמן את החלק כמושלם. השאלות משלבות תיאוריה והאזנה, ומשתנות בכל פעם.", en: "80% or more marks the part as mastered. Questions mix theory and listening, and change every time." })}</div></div>`
+    };
+  },
+  chapter({ id }, ui) {
+    const c = CHAPTERS.find(x => x.id === +id), ls = learnState(); ls.read[c.id] = true; save();
+    const nxt = CHAPTERS.find(x => x.id === c.id + 1);
+    return {
+      title: tx(c.t), large: true, sub: `${tx({ he: "פרק", en: "Chapter" })} ${c.id} · ${tx({ he: `כ-${c.min} דקות קריאה`, en: `about ${c.min} min read` })}`, onLeave: () => AU.stopAll(),
+      html: c.blocks.map(b => b.p ? `<div class="card prose">${esc(tx(b.p))}</div>` : `<div class="section">${LEARN_BLOCKS[b.b](ui)}</div>`).join("") +
+        `<div class="card mini-q"><div class="eyebrow">${tx({ he: "בדוק את עצמך", en: "Check yourself" })}</div><div class="headline">${tx({ he: "3 שאלות על הפרק", en: "3 questions on this chapter" })}</div>${ls.quiz[c.id] != null ? `<div class="delta" style="margin-top:4px">${tx({ he: "תוצאה אחרונה: ", en: "Last result: " })}${pct(ls.quiz[c.id])}</div>` : ""}
+          <button class="btn" style="margin-top:12px" data-action="chapter-quiz" data-id="${c.id}">${tx({ he: "התחל", en: "Start" })}</button></div>
+        ${nxt ? `<div class="section"><div class="list"><button class="row" data-action="replace-chapter" data-id="${nxt.id}"><span class="row-body"><span class="row-text"><span class="row-title">${tx({ he: "הפרק הבא", en: "Next chapter" })}</span><span class="row-sub">${esc(tx(nxt.t))}</span></span>${chev()}</span></button></div></div>` : ""}`
+    };
+  },
+  degree({ d }, ui) {
+    const g = DEGREES.find(x => x.d === d), fnCol = FN_COLOR[g.fn];
+    const lens = ui.lens || "functional";
+    return {
+      title: (LANG === "he" ? "דרגה " : "Degree ") + d, onLeave: () => AU.stopAll(),
+      html: `<div class="card fn-${g.fn}"><div class="deg-hero"><div class="deg-big">${d}</div><div><div class="title1" style="margin:0">${esc(tx(g.name))}</div><div class="delta">${esc(tx(g.feel))}</div></div></div>
+          <div class="lens" style="margin-top:14px"><div><b>${d}</b><span>${tx({ he: "נאשוויל", en: "Nashville" })}</span></div><div><b>${esc(tx(g.solf))}</b><span>${tx({ he: "דו נייד", en: "Movable do" })}</span></div><div><b>${g.fn}</b><span>${tx(FN_NAME[g.fn])}</span></div></div>
+          <button class="btn tinted" data-action="lr-deg" data-d="${d}" data-to="${g.to[0][0]}">${icon("play")} ${tx({ he: "שמע", en: "Hear" })} <bdi dir="ltr">${d} → ${g.to[0][0]}</bdi></button></div>
+        <div class="section">${sectionHead(tx({ he: "לאן היא הולכת", en: "Where it goes" }))}<div class="list">${g.to.map(([to, s, why]) => `<button class="row next-row fn-${s === "strong" ? "T" : s === "common" ? "D" : "S"}" data-action="lr-deg" data-d="${d}" data-to="${to}"><span class="row-body"><span class="row-text"><span class="row-title">${tx({ he: "אל", en: "To" })} <bdi>${to}</bdi></span><span class="row-sub">${esc(tx(why))}</span><span class="bar"><i style="width:${STRENGTH_W[s]}%"></i></span></span><span class="tag">${tx(STRENGTH[s])}</span>${icon("play", "row-play")}</span></button>`).join("")}</div></div>
+        <div class="section">${sectionHead(tx({ he: "איך כל שיטה מסבירה את זה", en: "How each method explains it" }))}<div class="pad-x">${seg("lr-lens", [["functional", tx({ he: "פונקציונלי", en: "Functional" })], ["hearing", tx({ he: "דו נייד", en: "Movable do" })], ["nashville", tx({ he: "נאשוויל", en: "Nashville" })]], lens, "wide")}</div>
+          <div class="card prose">${esc(tx({ functional: g.fnx, hearing: g.dox, nashville: g.nsx }[lens]))}</div></div>
+        <div class="pad"><button class="btn gray" data-action="free" data-mod="degree">${tx({ he: "תרגל זיהוי דרגות", en: "Practice Degrees" })}</button></div>`
+    };
+  },
+  method({ id }) {
+    const m = METHODS.find(x => x.id === id);
+    const sec = (h, body) => `<div class="section">${sectionHead(h)}<div class="card prose" style="margin-bottom:0">${esc(tx(body))}</div></div>`;
+    return {
+      title: tx(m.t), large: true, sub: esc(tx(m.sub)),
+      html: sec(tx({ he: "מאיפה זה בא", en: "Where it comes from" }), m.who) + sec(tx({ he: "הרעיון", en: "The idea" }), m.idea) + sec(tx({ he: "למה זה טוב", en: "Why it helps" }), m.good) + sec(tx({ he: "איך מתרגלים", en: "How to practice" }), m.how) +
+        `<div class="section">${sectionHead(tx({ he: "תרגול באפליקציה", en: "Practice in the app" }))}<div class="list">${m.mods.map(x => `<button class="row" data-action="free" data-mod="${x}">${modTile(x)}<span class="row-body"><span class="row-text">${modName(x)}</span>${chev()}</span></button>`).join("")}</div></div>
+        <div class="section">${sectionHead(tx({ he: "מקורות", en: "Sources" }))}<div class="list">${m.src.map(([n, u]) => `<a class="row" href="${u}" target="_blank" rel="noopener"><span class="row-body"><span class="row-text" dir="ltr" style="text-align:start;color:var(--accent)">${esc(n)}</span>${icon("out", "row-out")}</span></a>`).join("")}</div></div>`
+    };
+  }
+});
+
+/* =========================================================
    NAVIGATOR — per-tab stacks, push/pop with iOS motion,
    large-title collapse, interactive edge-swipe back.
    ========================================================= */
-const TABS = [{ id: "today", icon: "today" }, { id: "path", icon: "path" }, { id: "songs", icon: "note" }, { id: "tools", icon: "keys" }, { id: "progress", icon: "chart" }];
+const TABS = [{ id: "today", icon: "today" }, { id: "learn", icon: "book" }, { id: "path", icon: "path" }, { id: "songs", icon: "note" }, { id: "tools", icon: "keys" }];
 const nav = { tab: "today", stacks: {} };
 const appEl = document.getElementById("app");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -2821,7 +3137,7 @@ const ACTIONS = {
   "loop-toggle": el => { const L = LOOPS.find(x => x.id === el.dataset.id), rt = RT[L.id]; if (rt.playing) { AU.stopLoop(); rt.playing = false; rerender(); return; } const m = CORE.MAQAMS[L.maqam]; jamStart(loopChords(L.maqam, CORE.mod12(m.tonic + rt.tonicShift), rt.bars), { bpm: rt.bpm, rhythm: L.rhythm, beatsPerChord: AU.RHYTHMS[L.rhythm].beats, drums: rt.drums, bassOn: rt.bassOn, pianoOn: rt.pianoOn, riq: true }, rt); rerender(); },
   "loop-bpm": el => { const rt = RT[el.dataset.id]; rt.bpm = Math.max(40, Math.min(220, rt.bpm + 4 * +el.dataset.d)); AU.setLoopTempo(rt.bpm); rerender(); },
   /* tools */
-  "open-maqam": el => { if (nav.tab === "progress" || nav.tab === "today") switchTab("tools"); push("maqam", { id: el.dataset.id, tonic: el.dataset.tonic }); },
+  "open-maqam": el => { push("maqam", { id: el.dataset.id, tonic: el.dataset.tonic }); },
   "open-harmony": el => push("harmonyMap", { id: el.dataset.id, tonic: el.dataset.tonic }),
   "sf-clear": () => { topEntry().ui.sel = []; rerender(); },
   "sf-mic": () => { if (MIC.active()) { MIC.stop(); rerender(); return; } const sel = topEntry().ui.sel ||= []; micNotes(n => { const h = snapHeard(n), pc = CORE.mod12(h.midi), q = h.cents <= -25 ? 1 : 0; if (!sel.some(x => x.pc === pc && x.q === q)) { sel.push({ pc, q }); rerender(); } }).then(rerender).catch(() => hud(t("micDenied"), "mic")); },
@@ -2842,6 +3158,20 @@ const ACTIONS = {
   "mq-scale": el => { const id = el.dataset.id, u = topEntry().ui, m = CORE.MAQAMS[id], tp = u.tonic ?? (topEntry().params.tonic != null ? +topEntry().params.tonic : m.tonic); const tm = 60 + tp - (tp > 6 ? 12 : 0); const ps = CORE.maqamPitches(id, tm, kiyukCents); const tc = m.q0 ? kiyukCents(CORE.mod12(tm)) : 0; ps.push({ midi: tm + 12, cents: tc }); AU.stopAll(); AU.playSeq([...ps, ...[...ps].reverse().slice(1)].map((n, i) => ({ notes: [n], t: i * .34, dur: .33 }))); },
   "mq-sayr": el => { const id = el.dataset.id, u = topEntry().ui, m = CORE.MAQAMS[id], tp = u.tonic ?? (topEntry().params.tonic != null ? +topEntry().params.tonic : m.tonic); const tm = 60 + tp - (tp > 6 ? 12 : 0); const ps = CORE.maqamPitches(id, tm, kiyukCents); const low = ps.slice(0, m.gh + 1), line = [...CORE.melody(low, 6, { startTonic: true }), ...ps.slice(m.gh, m.gh + 3), ps[m.gh], ...[...low].reverse()]; AU.stopAll(); AU.playSeq(line.map((n, i) => ({ notes: [n], t: i * .38, dur: .36 }))); },
   "mq-practice": el => { const id = el.dataset.id, lv = CORE.QUARTER_MAQAMS.includes(id) ? (["rast", "bayati", "sikah"].includes(id) ? 5 : 6) : ["ajam", "nahawand"].includes(id) ? 1 : ["hijaz", "kurd"].includes(id) ? 2 : 3; startSession({ kind: "free", title: modeName(id), items: Array.from({ length: 10 }, (_, k) => k % 2 ? { mod: "maqam", level: lv, force: MOD.DEF.maqam.levels[lv - 1].includes?.(id) ? id : undefined } : { mod: "maqam", level: lv }) }); },
+  /* learn */
+  "open-chapter": el => push("chapter", { id: +el.dataset.id }),
+  "replace-chapter": el => replaceTop("chapter", { id: +el.dataset.id }),
+  "open-degree": el => push("degree", { d: el.dataset.d }),
+  "open-method": el => push("method", { id: el.dataset.id }),
+  "chapter-quiz": el => { const id = +el.dataset.id; theorySession("chq", [id], 3, tx(CHAPTERS.find(c => c.id === id).t), { ch: id }); },
+  "part-test": el => { const p = PARTS.find(x => x.id === +el.dataset.id); theorySession("ltest", p.ch, p.n, tx(p.t), { part: p.id }); },
+  "lr-chord": el => { const k = +(el.dataset.k || 0), tn = 60 + k - (k > 6 ? 12 : 0); AU.stopAll(); AU.playSeq(MOD.chordEvents([el.dataset.tok], tn, { dur: 1.4 })); },
+  "lr-scale": el => { const k = +el.dataset.k, tn = 60 + k - (k > 6 ? 12 : 0); AU.stopAll(); AU.playSeq(CORE.scalePitches(tn, CORE.SCALES.major).map((n, i) => ({ notes: [n], t: i * .4, dur: .38 }))); },
+  "lr-cur": el => { topEntry().ui.cur = el.dataset.v; rerender(); AU.stopAll(); AU.playSeq(MOD.chordEvents([el.dataset.v], 60, { dur: 1.2 })); },
+  "lr-next": el => { AU.stopAll(); AU.playSeq(MOD.chordEvents([el.dataset.a, el.dataset.b], 60, { dur: 1 })); },
+  "lr-prog": el => { const k = +(el.dataset.k || 0), tn = 60 + k - (k > 6 ? 12 : 0); AU.stopAll(); AU.playSeq(MOD.chordEvents(el.dataset.p.split(","), tn, { dur: .85 })); },
+  "lr-deg": el => { const a = 60 + CORE.degSemi(el.dataset.d); let b = 60 + CORE.degSemi(el.dataset.to); if (b - a > 7) b -= 12; if (a - b > 7) b += 12; AU.stopAll(); AU.playSeq([...MOD.chordEvents(["I", "IV", "V", "I"], 60, { dur: .5 }), { notes: [a], t: 2.3, dur: 1 }, { notes: [b], t: 3.3, dur: 1.4 }]); },
+  "lr-lens": el => { topEntry().ui.lens = el.dataset.v; rerender(); },
   /* progress & settings */
   "mod-report": el => push("modReport", { mod: el.dataset.mod }),
   "hm-mod": el => { topEntry().ui.hm = el.dataset.v; rerender(); },
@@ -2883,7 +3213,7 @@ function practiceChord(r) {
   push("exercise", { sid });
 }
 const _genQ = genQuestion;
-genQuestion = function (spec, sess) { return sess.genOverride ? sess.genOverride() : _genQ(spec, sess); };
+genQuestion = function (spec, sess) { if (!sess.genOverride) return _genQ(spec, sess); const q = sess.genOverride(spec); q.mod ||= spec.mod; q.level ||= 1; return q; };
 function metroStart(u) {
   const bpm = u.bpm || 90, sound = u.sound || "click", meter = +(u.meter || 4);
   AU.stopLoop(); RT.metro = true;
@@ -2936,6 +3266,7 @@ const CHANGES = {
   "tn-drone": (v, el) => { const u = topEntry().ui; if (el.checked) AU.startDrone(48 + (u.tonic ?? 0), !!u.fifth); else AU.stopDrone(); },
   "mq-tonic": v => { topEntry().ui.tonic = +v; if (AU.droneOn()) { const m = CORE.MAQAMS[topEntry().params.id]; AU.startDrone(48 + +v, true, m.q0 ? kiyukCents(+v) : 0); } rerender(); },
   "mq-drone": (v, el) => { const e = topEntry(), m = CORE.MAQAMS[e.params.id], tp = e.ui.tonic ?? (e.params.tonic != null ? +e.params.tonic : m.tonic); if (el.checked) AU.startDrone(48 + tp, true, m.q0 ? kiyukCents(CORE.mod12(tp)) : 0); else AU.stopDrone(); },
+  "lr-nk": v => { topEntry().ui.nk = +v; rerender(); },
   "kiyuk-note": (v, el) => { activeKiyuk().per[+el.dataset.pc] = +v; save(); rerender(); }
 };
 document.addEventListener("change", e => { const k = e.target.dataset?.change; if (k && CHANGES[k]) CHANGES[k](e.target.value, e.target); });
